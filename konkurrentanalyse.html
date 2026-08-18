@@ -108,12 +108,12 @@
     width:100%;
     border-collapse:collapse;
     font-size:0.83rem;
-    min-width:1550px;
+    min-width:1760px;
     table-layout:fixed;
   }
   th:nth-child(1), td:nth-child(1){width:170px;}
-  th:nth-child(2), td:nth-child(2){width:270px;}
-  th:nth-child(3), td:nth-child(3){width:235px;}
+  th:nth-child(2), td:nth-child(2){width:250px;}
+  th:nth-child(3), td:nth-child(3){width:210px;}
   th:nth-child(4), td:nth-child(4){width:90px;}
   th:nth-child(5), td:nth-child(5){width:70px;}
   th:nth-child(6), td:nth-child(6){width:115px;}
@@ -122,7 +122,9 @@
   th:nth-child(9), td:nth-child(9){width:80px;}
   th:nth-child(10), td:nth-child(10){width:55px;}
   th:nth-child(11), td:nth-child(11){width:55px;}
-  th:nth-child(12), td:nth-child(12){width:34px;}
+  th:nth-child(12), td:nth-child(12){width:180px;}
+  th:nth-child(13), td:nth-child(13){width:115px;}
+  th:nth-child(14), td:nth-child(14){width:34px;}
   thead th{
     text-align:left;
     padding:9px 8px;
@@ -179,6 +181,31 @@
     font-size:0.68rem;
     cursor:help;
     border-bottom:1px dotted var(--ink-soft);
+  }
+  .badge.warn{background:#fbe6e6;color:var(--gap);}
+  input.source-input.needs-check{
+    border-color:var(--gap);
+    background:#fdf1f1;
+  }
+  .check-tag{
+    display:inline-block;
+    font-size:0.62rem;
+    font-weight:700;
+    color:var(--gap);
+    background:#fbe6e6;
+    padding:1px 6px;
+    border-radius:5px;
+    margin-top:3px;
+    white-space:nowrap;
+  }
+  input[type="date"]{
+    font-family:inherit;
+    font-size:0.78rem;
+  }
+  input[type="date"].missing{
+    border-color:var(--gap);
+    background:#fdf1f1;
+    color:var(--gap);
   }
 
   /* Charts */
@@ -255,6 +282,7 @@
       <span class="badge">Pris pr. 100 g beregnes automatisk</span>
       <span class="badge">Sortér med ét klik på kolonnen</span>
       <span class="badge">Fynbo har allerede squeeze (Hyggeli')</span>
+      <span class="badge warn" id="needsCheckBadge">—</span>
     </div>
   </header>
 
@@ -270,6 +298,8 @@
         <li><strong>Fynbo er den eneste med squeeze-emballage</strong> i hele det researchede marked (Hyggeli'-linjen samt Delight-squeezer) — men kun i budget/mid-segmentet. Ingen aktør, heller ikke Fynbo selv, sælger squeeze i premium-segmentet endnu. Det er markedets tydeligste hvide plet lige nu.</li>
       </ul>
       Positioner markeret <span class="est-flag" title="Den præcise normalpris er ikke bekræftet i åbne kilder — konservativt estimat baseret på beslægtede data">≈ estimat</span> bør verificeres på hylden.
+      Kolonnen <strong>Kilde / Verificeret</strong> i tabellen viser, hvor hver pris stammer fra, og hvornår den sidst blev tjekket —
+      et tomt datofelt (rødt) betyder, at ingen har bekræftet prisen i butikken endnu, og det er den, der bør prioriteres ved næste hylderunde.
     </div>
   </div>
 
@@ -282,6 +312,7 @@
       <button id="sortWeightBtn">Sortér efter vægt</button>
       <button id="sortPrice100Btn">Sortér efter pris/100g</button>
       <button id="sortSerieBtn">Sortér efter serie</button>
+      <button id="sortCheckBtn">Vis ikke-verificerede først</button>
       <div class="spacer"></div>
       <button class="ghost small" id="resetBtn">Nulstil til udgangsdata</button>
     </div>
@@ -300,6 +331,8 @@
             <th data-key="format">Format <span class="arrow">▲▼</span></th>
             <th>Øko</th>
             <th>Fairtrade</th>
+            <th data-key="source">Kilde <span class="arrow">▲▼</span></th>
+            <th data-key="verifiedDate">Verificeret <span class="arrow">▲▼</span></th>
             <th></th>
           </tr>
         </thead>
@@ -357,26 +390,26 @@
   const FORMAT_ORDER = ["jar","tub","squeeze"];
 
   const INITIAL_DATA = [
-    {brand:"Den Gamle Fabrik", variant:"Jordbærmarmelade", network:"Føtex / Bilka / Netto (bredt distribueret)", price:32.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Den Gamle Fabrik", variant:"Solbærmarmelade (storpakning)", network:"Rema 1000", price:20.00, weight:600, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Den Gamle Fabrik", variant:"Hindbærmarmelade", network:"Lidl (videresalg, intet eget mærke fundet)", price:22.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:true},
-    {brand:"D.G.F. (Den Gamle Fabrik)", variant:"Hindbærmarmelade", network:"Spar (videresalg, intet eget mærke fundet)", price:24.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:true},
-    {brand:"Fynbo", variant:"Classic Jordbær", network:"Netto / Føtex", price:24.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Marmelade (standardglas)", network:"Føtex", price:26.00, weight:550, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Økologisk Solbær", network:"Netto", price:20.00, weight:270, segment:"mid", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Gourmet-serie", network:"Føtex", price:29.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:true, est:true},
-    {brand:"Fynbo", variant:"Hyggeli' Cremet Jordbærmarmelade", network:"Bilka / Føtex / Netto", price:19.00, weight:400, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Hyggeli' Cremet Hindbærmarmelade", network:"Bilka / Føtex / Netto", price:19.00, weight:400, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Hyggeli' Kirsebærsauce", network:"Føtex", price:15.95, weight:500, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Delight Jordbærmarmelade (uden sukker)", network:"Føtex / Coop 365", price:21.95, weight:250, segment:"mid", serie:"delight", format:"squeeze", organic:false, fairtrade:false, own:true, est:true},
-    {brand:"Easis", variant:"Jordbærmarmelade (uden tilsat sukker)", network:"Føtex / Netto / helsekost-butikker", price:24.95, weight:285, segment:"mid", serie:"delight", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Bonne Maman", variant:"Jordbærsyltetøj", network:"Import / specialbutik", price:39.62, weight:370, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Bonne Maman", variant:"Hindbærsyltetøj", network:"Import / specialbutik", price:50.41, weight:370, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Salling (eget mærke)", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:13.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:true},
-    {brand:"Salling ØKO", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:19.00, weight:400, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:true},
-    {brand:"REMA 1000 (eget mærke)", variant:"Jordbær-Rabarbermarmelade", network:"Rema 1000", price:15.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"REMA 1000 Økologisk", variant:"Jordbærmarmelade", network:"Rema 1000", price:18.00, weight:300, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:false},
-    {brand:"Meny Premium (Dagrofa)", variant:"Havtorn-marmelade", network:"Meny", price:35.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"Den Gamle Fabrik", variant:"Jordbærmarmelade", network:"Føtex / Bilka / Netto (bredt distribueret)", price:32.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"bilkatogo.dk", verifiedDate:"2026-08-18"},
+    {brand:"Den Gamle Fabrik", variant:"Solbærmarmelade (storpakning)", network:"Rema 1000", price:20.00, weight:600, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"tilbudsaviseronline.dk", verifiedDate:"2026-08-18"},
+    {brand:"Den Gamle Fabrik", variant:"Hindbærmarmelade", network:"Lidl (videresalg, intet eget mærke fundet)", price:22.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:true, source:"Estimat — ingen prisdata fundet for Lidl", verifiedDate:""},
+    {brand:"D.G.F. (Den Gamle Fabrik)", variant:"Hindbærmarmelade", network:"Spar (videresalg, intet eget mærke fundet)", price:24.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:true, source:"nors.spar.dk (produkt bekræftet, pris estimeret)", verifiedDate:""},
+    {brand:"Fynbo", variant:"Classic Jordbær", network:"Netto / Føtex", price:24.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:true, est:false, source:"zoneoffer.dk", verifiedDate:"2026-08-18"},
+    {brand:"Fynbo", variant:"Marmelade (standardglas)", network:"Føtex", price:26.00, weight:550, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:true, est:false, source:"zoneoffer.dk", verifiedDate:"2026-08-18"},
+    {brand:"Fynbo", variant:"Økologisk Solbær", network:"Netto", price:20.00, weight:270, segment:"mid", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:true, est:false, source:"zoneoffer.dk", verifiedDate:"2026-08-18"},
+    {brand:"Fynbo", variant:"Gourmet-serie", network:"Føtex", price:29.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:true, est:true, source:"Estimat — ingen prisdata fundet", verifiedDate:""},
+    {brand:"Fynbo", variant:"Hyggeli' Cremet Jordbærmarmelade", network:"Bilka / Føtex / Netto", price:19.00, weight:400, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false, source:"bilkatogo.dk", verifiedDate:"2026-08-18"},
+    {brand:"Fynbo", variant:"Hyggeli' Cremet Hindbærmarmelade", network:"Bilka / Føtex / Netto", price:19.00, weight:400, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false, source:"bilkatogo.dk", verifiedDate:"2026-08-18"},
+    {brand:"Fynbo", variant:"Hyggeli' Kirsebærsauce", network:"Føtex", price:15.95, weight:500, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false, source:"scandipark.dk", verifiedDate:"2026-08-18"},
+    {brand:"Fynbo", variant:"Delight Jordbærmarmelade (uden sukker)", network:"Føtex / Coop 365", price:21.95, weight:250, segment:"mid", serie:"delight", format:"squeeze", organic:false, fairtrade:false, own:true, est:true, source:"Estimat — vægt bekræftet (nordicexpatshop), pris ikke bekræftet i DK-detail", verifiedDate:""},
+    {brand:"Easis", variant:"Jordbærmarmelade (uden tilsat sukker)", network:"Føtex / Netto / helsekost-butikker", price:24.95, weight:285, segment:"mid", serie:"delight", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"jala-helsekost.dk / easis.dk", verifiedDate:"2026-08-18"},
+    {brand:"Bonne Maman", variant:"Jordbærsyltetøj", network:"Import / specialbutik", price:39.62, weight:370, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"hollandsupermarked.dk", verifiedDate:"2026-08-18"},
+    {brand:"Bonne Maman", variant:"Hindbærsyltetøj", network:"Import / specialbutik", price:50.41, weight:370, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"hollandsupermarked.dk", verifiedDate:"2026-08-18"},
+    {brand:"Salling (eget mærke)", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:13.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:true, source:"Estimat — ingen konkret SKU-pris fundet", verifiedDate:""},
+    {brand:"Salling ØKO", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:19.00, weight:400, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:true, source:"Estimat — ingen konkret SKU-pris fundet", verifiedDate:""},
+    {brand:"REMA 1000 (eget mærke)", variant:"Jordbær-Rabarbermarmelade", network:"Rema 1000", price:15.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"openfoodfacts.org", verifiedDate:"2026-08-18"},
+    {brand:"REMA 1000 Økologisk", variant:"Jordbærmarmelade", network:"Rema 1000", price:18.00, weight:300, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:false, source:"openfoodfacts.org", verifiedDate:"2026-08-18"},
+    {brand:"Meny Premium (Dagrofa)", variant:"Havtorn-marmelade", network:"Meny", price:35.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:true, source:"Estimat — produktlinje bekræftet (Dagrofa PM), pris ikke fundet", verifiedDate:""},
   ];
 
   let data = [];
@@ -473,7 +506,9 @@
       organic:false,
       fairtrade:false,
       own:false,
-      est:false
+      est:false,
+      source:"",
+      verifiedDate:""
     });
     renderAll();
   }
@@ -519,6 +554,11 @@
         </td>
         <td class="checkbox-cell"><input type="checkbox" data-field="organic" ${row.organic?"checked":""}></td>
         <td class="checkbox-cell"><input type="checkbox" data-field="fairtrade" ${row.fairtrade?"checked":""}></td>
+        <td>
+          <input type="text" class="source-input ${!row.verifiedDate ? 'needs-check' : ''}" value="${escapeHtml(row.source)}" title="${escapeHtml(row.source)}" data-field="source">
+          ${!row.verifiedDate ? '<span class="check-tag">TJEK PÅ HYLDE</span>' : ''}
+        </td>
+        <td><input type="date" class="${!row.verifiedDate ? 'missing' : ''}" value="${row.verifiedDate}" data-field="verifiedDate"></td>
         <td><button class="del-btn" title="Slet produkt" data-del="1">✕</button></td>
       `;
 
@@ -538,6 +578,15 @@
       tbody.appendChild(tr);
     });
     updateHeaderIndicators();
+    updateNeedsCheckBadge();
+  }
+
+  function updateNeedsCheckBadge(){
+    const badge = document.getElementById("needsCheckBadge");
+    const count = data.filter(r => !r.verifiedDate).length;
+    badge.textContent = count === 0
+      ? "Alle positioner er verificeret"
+      : `${count} position${count === 1 ? "" : "er"} mangler hylde-tjek`;
   }
 
   function escapeHtml(s){
@@ -661,6 +710,11 @@
   document.getElementById("sortWeightBtn").addEventListener("click", () => setSort("weight"));
   document.getElementById("sortPrice100Btn").addEventListener("click", () => setSort("price100"));
   document.getElementById("sortSerieBtn").addEventListener("click", () => setSort("serie"));
+  document.getElementById("sortCheckBtn").addEventListener("click", () => {
+    sortKey = "verifiedDate";
+    sortDir = 1;
+    renderAll();
+  });
   document.getElementById("resetBtn").addEventListener("click", () => {
     if(confirm("Nulstil alle ændringer og gå tilbage til udgangsdataene?")){
       loadInitial();
