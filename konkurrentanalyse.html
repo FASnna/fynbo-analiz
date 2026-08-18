@@ -268,6 +268,24 @@
     white-space:nowrap;
   }
   footer{color:var(--ink-soft);font-size:0.75rem;margin-top:26px;text-align:center;}
+
+  .panel.risk{border-color:#e2b3a8;background:#fffaf8;}
+  .panel.risk h2{color:var(--gap);}
+  .note.risk-note{border-color:#e2b3a8;background:#fff5f2;}
+  .ref-table{width:100%;min-width:820px;border-collapse:collapse;font-size:0.82rem;margin-top:10px;}
+  .ref-table th{
+    text-align:left;padding:7px 8px;font-size:0.72rem;
+    color:var(--ink-soft);border-bottom:2px solid var(--line);
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+  .ref-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .ref-table tr:last-child td{border-bottom:none;}
+  .flag{
+    display:inline-block;font-size:0.68rem;font-weight:700;
+    padding:1px 7px;border-radius:999px;color:#fff;margin-right:6px;
+  }
+  .flag-no{background:#1f5fa8;}
+  .flag-se{background:#2f8f8f;}
 </style>
 </head>
 <body>
@@ -282,6 +300,7 @@
       <span class="badge">Pris pr. 100 g beregnes automatisk</span>
       <span class="badge">Sortér med ét klik på kolonnen</span>
       <span class="badge">Fynbo har allerede squeeze (Hyggeli')</span>
+      <span class="badge warn">Orkla har squeeze i NO/SE — endnu ikke i DK</span>
       <span class="badge warn" id="needsCheckBadge">—</span>
     </div>
   </header>
@@ -300,6 +319,43 @@
       Positioner markeret <span class="est-flag" title="Den præcise normalpris er ikke bekræftet i åbne kilder — konservativt estimat baseret på beslægtede data">≈ estimat</span> bør verificeres på hylden.
       Kolonnen <strong>Kilde / Verificeret</strong> i tabellen viser, hvor hver pris stammer fra, og hvornår den sidst blev tjekket —
       et tomt datofelt (rødt) betyder, at ingen har bekræftet prisen i butikken endnu, og det er den, der bør prioriteres ved næste hylderunde.
+    </div>
+  </div>
+
+  <div class="panel risk">
+    <h2>⚠ Pipeline-risiko: Orkla-koncernen har allerede squeeze i Norden</h2>
+    <p class="sub">Det tomme felt "Premium × Squeeze" i matrixen nedenfor bør ikke læses som en sikker, langsigtet niche — Orkla (ejer af Den Gamle Fabrik) driver allerede en fuld squeeze-forretning i Norge og Sverige, delvist produceret på samme fabrik som Den Gamle Fabrik selv.</p>
+    <div class="note risk-note">
+      <strong>Konkrete fund:</strong>
+      <ul>
+        <li><strong>Sverige — BOB Squeezy</strong> (Orkla Foods Sverige): jordgubbs- og hallonsylt i squeeze-flaske (390g/540g), solgt bredt hos ICA og Coop, 30% mindre sukker end almindelig sylt. Produceres i <strong>Tollarp, Skåne</strong> — ifølge Orkla selv "Nordens største syltefabrik" — som også fremstiller <strong>Den Gamle Fabrik</strong>-sortimentet. Samme anlæg, to brands, to emballageformater.</li>
+        <li><strong>Norge — Nora/Stabburet Squeezy</strong> (Orkla Foods Norge): jordbær- og bringebærsyltetøj i squeeze (425g), ca. 34 NOK hos Oda/Coop (≈ 22 kr, svarende til ≈ 5,2 kr/100g) — samt en separat "lett" (reduceret sukker) squeeze-variant. Orkla har med andre ord allerede testet kombinationen <em>squeeze + lavt sukker</em>, tæt på Fynbos egen Delight-positionering.</li>
+        <li>Orkla er lige nu midt i en <strong>mærke-konsolidering i Norge</strong>: "Nora"-navnet udfases til fordel for "Stabburet" på syltetøj (proces igangsat 2024–2025). Koncernen omstrukturerer altså aktivt sin syltetøjs-brandarkitektur netop nu — et naturligt vindue til også at rulle et squeeze-produkt ud under Den Gamle Fabrik-navnet i Danmark.</li>
+      </ul>
+      <strong>Konsekvens for Fynbo:</strong> Orkla mangler hverken opskrift, emballagelinje eller produktionskapacitet til dansk squeeze-sylt — kun en markedsføringsbeslutning. Det taler for enten (a) hurtigt at forsvare og uddybe Fynbos Mid × Squeeze-position (bredere Hyggeli'-sortiment, synlighed, hylde-aftaler) for at bygge et forspring i forbrugerbevidsthed, eller (b) proaktivt at bevæge sig ind i Premium × Squeeze, før Orkla gør det med Den Gamle Fabrik-styrke i ryggen.
+    </div>
+    <div class="table-scroll">
+      <table class="ref-table">
+        <thead>
+          <tr><th>Marked / brand</th><th>Produkt</th><th>Lokal pris</th><th>≈ Pris/100g i DKK</th><th>Kanal</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="white-space:nowrap;"><span class="flag flag-no">NO</span>Nora/Stabburet Squeezy</td>
+            <td>Jordbærsyltetøj, squeeze, 425 g</td>
+            <td style="white-space:nowrap;">34,00 NOK</td>
+            <td style="white-space:nowrap;">≈ 5,2 kr <span class="est-flag" title="Omregnet med ca. NOK/DKK-kurs — brug som indikation, ikke præcis pris">≈ omregnet</span></td>
+            <td style="white-space:nowrap;">Coop, Oda</td>
+          </tr>
+          <tr>
+            <td style="white-space:nowrap;"><span class="flag flag-se">SE</span>BOB Squeezy</td>
+            <td>Jordgubbssylt, squeeze, 390 g (30% mindre sukker)</td>
+            <td style="white-space:nowrap;">28–40 SEK <span class="est-flag" title="Prisspænd fundet på tværs af Coop og ICA — ikke verificeret, hvilken kæde der har hvilken pris for hvilken vægt">≈ spænd</span></td>
+            <td style="white-space:nowrap;">≈ 5–7 kr</td>
+            <td style="white-space:nowrap;">ICA, Coop</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
