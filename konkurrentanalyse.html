@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fynbo — Конкурентний аналіз ринку джему (Danmark)</title>
+<style>
+  :root{
+    --bg:#f5f3ef;
+    --panel:#ffffff;
+    --ink:#20211d;
+    --ink-soft:#5b5c56;
+    --line:#e2ddd2;
+    --accent:#b6432c;      /* Fynbo-ish jam red */
+    --accent-soft:#f1ddd6;
+    --budget:#4f8a6d;
+    --mid:#c98a2c;
+    --premium:#a13d5f;
+    --own:#1f5fa8;
+    --gap:#c94f4f;
+    --radius:10px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.45;
+    padding:24px;
+  }
+  .wrap{max-width:1280px;margin:0 auto;}
+  header{margin-bottom:20px;}
+  header h1{font-size:1.5rem;margin:0 0 4px;}
+  header p{margin:0;color:var(--ink-soft);font-size:0.92rem;max-width:900px;}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .badge{
+    font-size:0.72rem;
+    padding:3px 9px;
+    border-radius:999px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    margin-bottom:20px;
+  }
+  .panel h2{
+    font-size:1.02rem;
+    margin:0 0 4px;
+  }
+  .panel .sub{color:var(--ink-soft);font-size:0.85rem;margin:0 0 14px;}
+  .note{
+    font-size:0.83rem;
+    color:var(--ink-soft);
+    background:#faf8f4;
+    border:1px dashed var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    margin-top:12px;
+  }
+  .note strong{color:var(--ink);}
+
+  /* Controls */
+  .controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  button{
+    font-family:inherit;
+    font-size:0.83rem;
+    padding:7px 13px;
+    border-radius:7px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    cursor:pointer;
+    font-weight:600;
+  }
+  button:hover{border-color:var(--accent);color:var(--accent);}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  button.primary:hover{opacity:.9;color:#fff;}
+  button.ghost{background:transparent;}
+  button.small{padding:4px 9px;font-size:0.75rem;}
+  .spacer{flex:1;}
+
+  /* Table */
+  .table-scroll{overflow-x:auto;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.83rem;
+    min-width:1520px;
+    table-layout:fixed;
+  }
+  th:nth-child(1), td:nth-child(1){width:190px;}
+  th:nth-child(2), td:nth-child(2){width:260px;}
+  th:nth-child(3), td:nth-child(3){width:320px;}
+  th:nth-child(4), td:nth-child(4){width:100px;}
+  th:nth-child(5), td:nth-child(5){width:80px;}
+  th:nth-child(6), td:nth-child(6){width:130px;}
+  th:nth-child(7), td:nth-child(7){width:110px;}
+  th:nth-child(8), td:nth-child(8){width:110px;}
+  th:nth-child(9), td:nth-child(9){width:70px;}
+  th:nth-child(10), td:nth-child(10){width:70px;}
+  th:nth-child(11), td:nth-child(11){width:36px;}
+  thead th{
+    text-align:left;
+    padding:9px 8px;
+    background:#faf8f4;
+    border-bottom:2px solid var(--line);
+    white-space:nowrap;
+    cursor:pointer;
+    user-select:none;
+    position:sticky;
+    top:0;
+  }
+  thead th:hover{color:var(--accent);}
+  thead th .arrow{opacity:.4;font-size:0.7rem;margin-left:3px;}
+  thead th.active .arrow{opacity:1;color:var(--accent);}
+  tbody td{
+    padding:6px 8px;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+  }
+  tbody tr:hover{background:#fbf9f5;}
+  tbody tr.own-row{background:#eef4fb;}
+  tbody tr.own-row:hover{background:#e4edf8;}
+  input[type="text"], input[type="number"], select{
+    font-family:inherit;
+    font-size:0.83rem;
+    padding:5px 6px;
+    border:1px solid transparent;
+    border-radius:5px;
+    background:transparent;
+    width:100%;
+    color:var(--ink);
+  }
+  input[type="text"]:hover, input[type="number"]:hover, select:hover{border-color:var(--line);background:#fff;}
+  input[type="text"]:focus, input[type="number"]:focus, select:focus{
+    outline:none;border-color:var(--accent);background:#fff;
+  }
+  input[type="number"]{width:70px;}
+  td.price100{
+    font-family:var(--mono);
+    font-weight:700;
+    color:var(--accent);
+    white-space:nowrap;
+  }
+  td.checkbox-cell{text-align:center;}
+  input[type="checkbox"]{width:16px;height:16px;cursor:pointer;}
+  .seg-pill{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:999px;
+    font-size:0.72rem;
+    font-weight:700;
+    color:#fff;
+  }
+  .seg-budget{background:var(--budget);}
+  .seg-mid{background:var(--mid);}
+  .seg-premium{background:var(--premium);}
+  .del-btn{
+    background:transparent;border:none;color:#b5433388;
+    font-size:1rem;cursor:pointer;padding:2px 6px;
+  }
+  .del-btn:hover{color:var(--gap);}
+  .est-flag{
+    color:var(--ink-soft);
+    font-size:0.68rem;
+    cursor:help;
+    border-bottom:1px dotted var(--ink-soft);
+  }
+
+  /* Charts */
+  .charts{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;}
+  @media (max-width:980px){.charts{grid-template-columns:1fr;}}
+  svg{width:100%;height:auto;display:block;}
+  .axis-label{font-size:11px;fill:var(--ink-soft);}
+  .grid-line{stroke:var(--line);stroke-width:1;}
+  .pt{stroke:#fff;stroke-width:1.3;cursor:default;}
+  .pt-own{stroke:var(--own);stroke-width:2.5;}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:0.78rem;color:var(--ink-soft);}
+  .legend .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+
+  /* Matrix */
+  .matrix{
+    display:grid;
+    grid-template-columns:90px repeat(3, 1fr);
+    grid-auto-rows:minmax(72px,auto);
+    gap:6px;
+    margin-top:10px;
+  }
+  .matrix .cell-label{
+    font-size:0.75rem;font-weight:700;color:var(--ink-soft);
+    display:flex;align-items:center;
+  }
+  .matrix .col-head{
+    font-size:0.75rem;font-weight:700;color:var(--ink-soft);
+    text-align:center;padding-bottom:4px;
+  }
+  .matrix .cell{
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#faf8f4;
+    padding:6px;
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    gap:4px;
+    position:relative;
+  }
+  .matrix .cell.empty{
+    background:repeating-linear-gradient(135deg, #fff, #fff 6px, #fbeceb 6px, #fbeceb 12px);
+    border:1.5px dashed var(--gap);
+  }
+  .matrix .cell.empty::after{
+    content:"прогалина";
+    position:absolute;
+    bottom:4px;right:6px;
+    font-size:0.62rem;
+    color:var(--gap);
+    font-weight:700;
+    letter-spacing:.03em;
+  }
+  .chip{
+    font-size:0.66rem;
+    font-weight:700;
+    color:#fff;
+    padding:2px 6px;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+  footer{color:var(--ink-soft);font-size:0.75rem;margin-top:26px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Конкурентний аналіз ринку джему в Данії (syltetøj)</h1>
+    <p>Робочий інструмент для позиціонування Fynbo Foods A/S відносно конкурентів у Føtex, Netto, Bilka, Rema 1000, Lidl, Spar та Meny.
+       Дані нижче — редаговані: онови ціни/ваги за фактом моніторингу полиць, і таблиця з графіками перерахуються автоматично.</p>
+    <div class="badge-row">
+      <span class="badge">16 позицій попередньо заповнено</span>
+      <span class="badge">Ціна за 100г — авторозрахунок</span>
+      <span class="badge">Сортування по кліку на колонці</span>
+    </div>
+  </header>
+
+  <div class="panel">
+    <h2>Методологія та джерела</h2>
+    <p class="sub">Дані зібрано з відкритих цінових агрегаторів (tilbudsaviseronline.dk, zoneoffer.dk, kimbino.dk), сайтів мереж (bilkatogo.dk, spar.dk, lidl.dk, easis.dk) та open food facts у серпні 2026.</p>
+    <div class="note">
+      <strong>Ключове спостереження з дослідження:</strong> Lidl і Spar не мають власного приватного бренду джему —
+      обидві мережі фактично перепродають <strong>Den Gamle Fabrik</strong> (Spar маркує його як «D.G.F.» на полиці).
+      Справжні приватні марки з власним джемом — це <strong>Salling / Salling ØKO</strong> (Netto, Føtex, Bilka)
+      та <strong>REMA 1000</strong> (власна лінійка, включно з органічною). Meny (Dagrofa) розвиває преміальну
+      приватну марку (напр. джем з обліпихи), але точна роздрібна ціна не підтверджена — позначено як оцінку.
+      Позиції, позначені <span class="est-flag" title="Точна регулярна ціна не підтверджена в відкритих джерелах — консервативна оцінка на основі суміжних даних">≈ оцінка</span>,
+      варто перевірити на полиці.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Таблиця конкурентів</h2>
+    <p class="sub">Клікни на заголовок колонки, щоб сортувати. Редагуй будь-яку клітинку — розрахунки оновляться миттєво.</p>
+    <div class="controls">
+      <button class="primary" id="addRowBtn">+ Додати позицію</button>
+      <button id="sortPrice100Btn">Сортувати за ціною/100г</button>
+      <button id="sortWeightBtn">Сортувати за вагою банки</button>
+      <div class="spacer"></div>
+      <button class="ghost small" id="resetBtn">Скинути до початкових даних</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="brand">Бренд <span class="arrow">▲▼</span></th>
+            <th data-key="variant">Варіант <span class="arrow">▲▼</span></th>
+            <th data-key="network">Мережа <span class="arrow">▲▼</span></th>
+            <th data-key="price">Ціна/банку, kr <span class="arrow">▲▼</span></th>
+            <th data-key="weight">Вага, г <span class="arrow">▲▼</span></th>
+            <th data-key="price100">Ціна/100г <span class="arrow">▲▼</span></th>
+            <th data-key="segment">Сегмент <span class="arrow">▲▼</span></th>
+            <th data-key="format">Формат <span class="arrow">▲▼</span></th>
+            <th>Organic</th>
+            <th>Fairtrade</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Візуальне позиціонування</h2>
+    <p class="sub">Ліворуч — ціна за 100г відносно сегмента (кожна точка = продукт, Fynbo виділено синьою обвідкою).
+       Праворуч — матриця сегмент × формат пакування: пунктирні комірки без крапок = незайняті ніші.</p>
+    <div class="charts">
+      <div>
+        <svg id="scatterChart" viewBox="0 0 620 420"></svg>
+        <div class="legend" id="scatterLegend"></div>
+      </div>
+      <div>
+        <div class="matrix" id="matrixGrid"></div>
+        <div class="legend" id="matrixLegend" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Fynbo Foods A/S — внутрішній інструмент бізнес-аналізу. Дані редаговані вручну; не є офіційним джерелом цін мереж.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const SEG_ORDER = {budget:0, mid:1, premium:2};
+  const SEG_LABEL = {budget:"Budget", mid:"Mid", premium:"Premium"};
+  const SEG_COLOR = {budget:"#4f8a6d", mid:"#c98a2c", premium:"#a13d5f"};
+  const FORMAT_LABEL = {jar:"Glasskrukke", tub:"Plastbøtte", squeeze:"Squeeze-flaske"};
+  const FORMAT_ORDER = ["jar","tub","squeeze"];
+
+  const INITIAL_DATA = [
+    {brand:"Den Gamle Fabrik", variant:"Jordbærmarmelade", network:"Føtex / Bilka / Netto (bredt distribueret)", price:32.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Den Gamle Fabrik", variant:"Solbærmarmelade (storpakning)", network:"Rema 1000", price:20.00, weight:600, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Den Gamle Fabrik", variant:"Hindbærmarmelade", network:"Lidl (videresalg, intet eget mærke fundet)", price:22.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"D.G.F. (Den Gamle Fabrik)", variant:"Hindbærmarmelade", network:"Spar (videresalg, intet eget mærke fundet)", price:24.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"Fynbo", variant:"Classic Jordbær", network:"Netto / Føtex", price:24.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Marmelade (standardglas)", network:"Føtex", price:26.00, weight:550, segment:"mid", format:"jar", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Økologisk Solbær", network:"Netto", price:20.00, weight:270, segment:"mid", format:"jar", organic:true, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Gourmet-serie", network:"Føtex", price:29.00, weight:300, segment:"premium", format:"jar", organic:false, fairtrade:false, own:true, est:true},
+    {brand:"Easis", variant:"Jordbærmarmelade (uden tilsat sukker)", network:"Føtex / Netto / helsekost-butikker", price:24.95, weight:285, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Bonne Maman", variant:"Jordbærsyltetøj", network:"Import / specialbutik", price:39.62, weight:370, segment:"premium", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Bonne Maman", variant:"Hindbærsyltetøj", network:"Import / specialbutik", price:50.41, weight:370, segment:"premium", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Salling (eget mærke)", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:13.00, weight:400, segment:"budget", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"Salling ØKO", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:19.00, weight:400, segment:"budget", format:"jar", organic:true, fairtrade:false, own:false, est:true},
+    {brand:"REMA 1000 (eget mærke)", variant:"Jordbær-Rabarbermarmelade", network:"Rema 1000", price:15.00, weight:400, segment:"budget", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"REMA 1000 Økologisk", variant:"Jordbærmarmelade", network:"Rema 1000", price:18.00, weight:300, segment:"budget", format:"jar", organic:true, fairtrade:false, own:false, est:false},
+    {brand:"Meny Premium (Dagrofa)", variant:"Havtorn-marmelade", network:"Meny", price:35.00, weight:300, segment:"premium", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+  ];
+
+  let data = [];
+  let sortKey = "price100";
+  let sortDir = 1;
+  let rowIdSeq = 0;
+
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+  function loadInitial(){
+    data = INITIAL_DATA.map(d => Object.assign({id: rowIdSeq++}, clone(d)));
+  }
+
+  function price100(row){
+    if(!row.weight || row.weight <= 0) return 0;
+    return (row.price / row.weight) * 100;
+  }
+
+  function fmt(n){
+    return n.toLocaleString("da-DK", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function getSortValue(row, key){
+    if(key === "price100") return price100(row);
+    if(key === "segment") return SEG_ORDER[row.segment] ?? 0;
+    if(key === "price") return row.price;
+    if(key === "weight") return row.weight;
+    return (row[key] || "").toString().toLowerCase();
+  }
+
+  function sortData(){
+    data.sort((a,b) => {
+      const va = getSortValue(a, sortKey);
+      const vb = getSortValue(b, sortKey);
+      if(va < vb) return -1 * sortDir;
+      if(va > vb) return 1 * sortDir;
+      return 0;
+    });
+  }
+
+  function setSort(key){
+    if(sortKey === key){
+      sortDir *= -1;
+    } else {
+      sortKey = key;
+      sortDir = 1;
+    }
+    renderAll();
+  }
+
+  function updateHeaderIndicators(){
+    document.querySelectorAll("thead th[data-key]").forEach(th => {
+      th.classList.toggle("active", th.dataset.key === sortKey);
+      const arrow = th.querySelector(".arrow");
+      if(th.dataset.key === sortKey){
+        arrow.textContent = sortDir === 1 ? "▲" : "▼";
+      } else {
+        arrow.textContent = "▲▼";
+      }
+    });
+  }
+
+  function fieldUpdate(id, field, value){
+    const row = data.find(r => r.id === id);
+    if(!row) return;
+    if(field === "price" || field === "weight"){
+      value = parseFloat(value.replace(",", ".")) || 0;
+    }
+    if(field === "organic" || field === "fairtrade" || field === "own"){
+      value = !!value;
+    }
+    row[field] = value;
+    // re-render table only (avoid losing focus on every keystroke for text fields
+    // is acceptable here since number/select/checkbox trigger on change/blur)
+    renderTable();
+    renderCharts();
+  }
+
+  function deleteRow(id){
+    data = data.filter(r => r.id !== id);
+    renderAll();
+  }
+
+  function addRow(){
+    data.push({
+      id: rowIdSeq++,
+      brand:"Ny konkurrent",
+      variant:"Variant",
+      network:"Netværk",
+      price:20.00,
+      weight:400,
+      segment:"mid",
+      format:"jar",
+      organic:false,
+      fairtrade:false,
+      own:false,
+      est:false
+    });
+    renderAll();
+  }
+
+  function renderTable(){
+    sortData();
+    const tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+    data.forEach(row => {
+      const tr = document.createElement("tr");
+      if(row.own) tr.className = "own-row";
+
+      tr.innerHTML = `
+        <td><input type="text" value="${escapeHtml(row.brand)}" title="${escapeHtml(row.brand)}" data-field="brand"></td>
+        <td><input type="text" value="${escapeHtml(row.variant)}" title="${escapeHtml(row.variant)}" data-field="variant"></td>
+        <td><input type="text" value="${escapeHtml(row.network)}" title="${escapeHtml(row.network)}" data-field="network"></td>
+        <td><input type="number" step="0.01" min="0" value="${row.price}" data-field="price"></td>
+        <td><input type="number" step="1" min="1" value="${row.weight}" data-field="weight"></td>
+        <td class="price100">${fmt(price100(row))} kr ${row.est ? '<span class="est-flag" title="Точна регулярна ціна не підтверджена — оцінка">≈ оцінка</span>' : ''}</td>
+        <td>
+          <select data-field="segment">
+            <option value="budget" ${row.segment==="budget"?"selected":""}>Budget</option>
+            <option value="mid" ${row.segment==="mid"?"selected":""}>Mid</option>
+            <option value="premium" ${row.segment==="premium"?"selected":""}>Premium</option>
+          </select>
+        </td>
+        <td>
+          <select data-field="format">
+            <option value="jar" ${row.format==="jar"?"selected":""}>Glass</option>
+            <option value="tub" ${row.format==="tub"?"selected":""}>Bøtte</option>
+            <option value="squeeze" ${row.format==="squeeze"?"selected":""}>Squeeze</option>
+          </select>
+        </td>
+        <td class="checkbox-cell"><input type="checkbox" data-field="organic" ${row.organic?"checked":""}></td>
+        <td class="checkbox-cell"><input type="checkbox" data-field="fairtrade" ${row.fairtrade?"checked":""}></td>
+        <td><button class="del-btn" title="Видалити позицію" data-del="1">✕</button></td>
+      `;
+
+      tr.querySelectorAll("[data-field]").forEach(el => {
+        const field = el.dataset.field;
+        const evt = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "blur";
+        el.addEventListener(evt, () => {
+          const val = el.type === "checkbox" ? el.checked : el.value;
+          fieldUpdate(row.id, field, val);
+        });
+        if(el.tagName === "INPUT" && el.type !== "checkbox"){
+          el.addEventListener("keydown", e => { if(e.key === "Enter") el.blur(); });
+        }
+      });
+      tr.querySelector("[data-del]").addEventListener("click", () => deleteRow(row.id));
+
+      tbody.appendChild(tr);
+    });
+    updateHeaderIndicators();
+  }
+
+  function escapeHtml(s){
+    return (s || "").toString().replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  // ---------- Scatter chart: price/100g vs segment ----------
+  function renderScatter(){
+    const svg = document.getElementById("scatterChart");
+    const W = 620, H = 420;
+    const padL = 60, padR = 20, padT = 20, padB = 46;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const values = data.map(price100);
+    const maxVal = Math.max(20, ...values) * 1.1;
+
+    const segX = { budget: padL + plotW * (1/6), mid: padL + plotW * (3/6), premium: padL + plotW * (5/6) };
+    const bandW = plotW / 3;
+
+    let svgParts = [];
+
+    // background bands
+    Object.keys(segX).forEach((seg, i) => {
+      const x0 = padL + i * bandW;
+      svgParts.push(`<rect x="${x0}" y="${padT}" width="${bandW}" height="${plotH}" fill="${i%2===0 ? '#faf8f4' : '#ffffff'}" />`);
+    });
+
+    // gridlines + y labels
+    const steps = 5;
+    for(let i=0;i<=steps;i++){
+      const v = (maxVal/steps)*i;
+      const y = padT + plotH - (v/maxVal)*plotH;
+      svgParts.push(`<line class="grid-line" x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" />`);
+      svgParts.push(`<text class="axis-label" x="${padL-8}" y="${y+4}" text-anchor="end">${v.toFixed(0)}</text>`);
+    }
+    svgParts.push(`<text class="axis-label" x="16" y="${padT+plotH/2}" text-anchor="middle" transform="rotate(-90 16 ${padT+plotH/2})">kr / 100g</text>`);
+
+    // x labels
+    Object.keys(segX).forEach((seg,i) => {
+      const x0 = padL + i*bandW + bandW/2;
+      svgParts.push(`<text class="axis-label" x="${x0}" y="${H-padB+18}" text-anchor="middle" font-weight="700" fill="${SEG_COLOR[seg]}">${SEG_LABEL[seg]}</text>`);
+    });
+
+    // points (jittered within band by simple hash of brand+variant)
+    const byBand = {budget:[], mid:[], premium:[]};
+    data.forEach(row => byBand[row.segment].push(row));
+
+    Object.keys(byBand).forEach((seg, si) => {
+      const rows = byBand[seg];
+      const x0 = padL + si*bandW;
+      const n = rows.length;
+      rows.forEach((row, idx) => {
+        const jitterX = n > 1 ? (idx/(n-1) - 0.5) * (bandW*0.6) : 0;
+        const x = x0 + bandW/2 + jitterX;
+        const v = price100(row);
+        const y = padT + plotH - (v/maxVal)*plotH;
+        const r = row.own ? 7 : 5.5;
+        const cls = row.own ? "pt pt-own" : "pt";
+        const fill = row.own ? "#3d7fc9" : SEG_COLOR[seg];
+        const title = `${row.brand} — ${row.variant} (${row.network}) — ${fmt(v)} kr/100g`;
+        svgParts.push(`<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}"><title>${escapeHtml(title)}</title></circle>`);
+      });
+    });
+
+    svg.innerHTML = svgParts.join("");
+
+    document.getElementById("scatterLegend").innerHTML = `
+      <span><span class="sw" style="background:#3d7fc9"></span>Fynbo (наш бренд)</span>
+      <span><span class="sw" style="background:${SEG_COLOR.budget}"></span>Budget-конкурент</span>
+      <span><span class="sw" style="background:${SEG_COLOR.mid}"></span>Mid-конкурент</span>
+      <span><span class="sw" style="background:${SEG_COLOR.premium}"></span>Premium-конкурент</span>
+    `;
+  }
+
+  // ---------- Matrix: segment x format ----------
+  function renderMatrix(){
+    const grid = document.getElementById("matrixGrid");
+    let html = `<div></div>`;
+    FORMAT_ORDER.forEach(f => html += `<div class="col-head">${FORMAT_LABEL[f]}</div>`);
+
+    ["premium","mid","budget"].forEach(seg => {
+      html += `<div class="cell-label" style="color:${SEG_COLOR[seg]}">${SEG_LABEL[seg]}</div>`;
+      FORMAT_ORDER.forEach(fmt2 => {
+        const items = data.filter(r => r.segment === seg && r.format === fmt2);
+        if(items.length === 0){
+          html += `<div class="cell empty"></div>`;
+        } else {
+          const chips = items.map(r => `<span class="chip" style="background:${r.own ? '#3d7fc9' : SEG_COLOR[seg]}" title="${escapeHtml(r.network)} — ${fmt(price100(r))} kr/100g">${escapeHtml(r.brand)}</span>`).join("");
+          html += `<div class="cell">${chips}</div>`;
+        }
+      });
+    });
+
+    grid.innerHTML = html;
+
+    document.getElementById("matrixLegend").innerHTML = `
+      <span><span class="sw" style="background:#3d7fc9;border-radius:3px;"></span>Fynbo</span>
+      <span><span class="sw" style="background:${SEG_COLOR.budget};border-radius:3px;"></span>Budget</span>
+      <span><span class="sw" style="background:${SEG_COLOR.mid};border-radius:3px;"></span>Mid</span>
+      <span><span class="sw" style="background:${SEG_COLOR.premium};border-radius:3px;"></span>Premium</span>
+      <span style="color:var(--gap);font-weight:700;">▨ Пунктирна комірка = немає жодного продукту → потенційна ринкова прогалина</span>
+    `;
+  }
+
+  function renderCharts(){
+    renderScatter();
+    renderMatrix();
+  }
+
+  function renderAll(){
+    renderTable();
+    renderCharts();
+  }
+
+  // ---------- Init ----------
+  document.getElementById("addRowBtn").addEventListener("click", addRow);
+  document.getElementById("sortPrice100Btn").addEventListener("click", () => setSort("price100"));
+  document.getElementById("sortWeightBtn").addEventListener("click", () => setSort("weight"));
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if(confirm("Скинути всі зміни та повернутись до початкових даних?")){
+      loadInitial();
+      sortKey = "price100"; sortDir = 1;
+      renderAll();
+    }
+  });
+  document.querySelectorAll("thead th[data-key]").forEach(th => {
+    th.addEventListener("click", () => setSort(th.dataset.key));
+  });
+
+  loadInitial();
+  renderAll();
+})();
+</script>
+</body>
+</html>
