@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="da">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fynbo — Конкурентний аналіз ринку джему (Danmark)</title>
+<title>Fynbo — Konkurrentanalyse, det danske syltetøjsmarked</title>
 <style>
   :root{
     --bg:#f5f3ef;
@@ -18,6 +18,12 @@
     --premium:#a13d5f;
     --own:#1f5fa8;
     --gap:#c94f4f;
+    --classic:#8a6d4f;
+    --gourmet:#a13d5f;
+    --oekologisk:#4f8a6d;
+    --delight:#2f8f8f;
+    --hyggeli:#3d7fc9;
+    --private:#75726a;
     --radius:10px;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -67,6 +73,8 @@
     margin-top:12px;
   }
   .note strong{color:var(--ink);}
+  .note ul{margin:8px 0 0;padding-left:18px;}
+  .note li{margin-bottom:3px;}
 
   /* Controls */
   .controls{
@@ -100,20 +108,21 @@
     width:100%;
     border-collapse:collapse;
     font-size:0.83rem;
-    min-width:1520px;
+    min-width:1550px;
     table-layout:fixed;
   }
-  th:nth-child(1), td:nth-child(1){width:190px;}
-  th:nth-child(2), td:nth-child(2){width:260px;}
-  th:nth-child(3), td:nth-child(3){width:320px;}
-  th:nth-child(4), td:nth-child(4){width:100px;}
-  th:nth-child(5), td:nth-child(5){width:80px;}
-  th:nth-child(6), td:nth-child(6){width:130px;}
-  th:nth-child(7), td:nth-child(7){width:110px;}
-  th:nth-child(8), td:nth-child(8){width:110px;}
-  th:nth-child(9), td:nth-child(9){width:70px;}
-  th:nth-child(10), td:nth-child(10){width:70px;}
-  th:nth-child(11), td:nth-child(11){width:36px;}
+  th:nth-child(1), td:nth-child(1){width:170px;}
+  th:nth-child(2), td:nth-child(2){width:270px;}
+  th:nth-child(3), td:nth-child(3){width:235px;}
+  th:nth-child(4), td:nth-child(4){width:90px;}
+  th:nth-child(5), td:nth-child(5){width:70px;}
+  th:nth-child(6), td:nth-child(6){width:115px;}
+  th:nth-child(7), td:nth-child(7){width:105px;}
+  th:nth-child(8), td:nth-child(8){width:210px;}
+  th:nth-child(9), td:nth-child(9){width:80px;}
+  th:nth-child(10), td:nth-child(10){width:55px;}
+  th:nth-child(11), td:nth-child(11){width:55px;}
+  th:nth-child(12), td:nth-child(12){width:34px;}
   thead th{
     text-align:left;
     padding:9px 8px;
@@ -151,6 +160,7 @@
     outline:none;border-color:var(--accent);background:#fff;
   }
   input[type="number"]{width:70px;}
+  select.tinted{font-weight:700;}
   td.price100{
     font-family:var(--mono);
     font-weight:700;
@@ -159,17 +169,6 @@
   }
   td.checkbox-cell{text-align:center;}
   input[type="checkbox"]{width:16px;height:16px;cursor:pointer;}
-  .seg-pill{
-    display:inline-block;
-    padding:2px 8px;
-    border-radius:999px;
-    font-size:0.72rem;
-    font-weight:700;
-    color:#fff;
-  }
-  .seg-budget{background:var(--budget);}
-  .seg-mid{background:var(--mid);}
-  .seg-premium{background:var(--premium);}
   .del-btn{
     background:transparent;border:none;color:#b5433388;
     font-size:1rem;cursor:pointer;padding:2px 6px;
@@ -225,10 +224,10 @@
     border:1.5px dashed var(--gap);
   }
   .matrix .cell.empty::after{
-    content:"прогалина";
+    content:"MARKEDSHUL";
     position:absolute;
     bottom:4px;right:6px;
-    font-size:0.62rem;
+    font-size:0.58rem;
     color:var(--gap);
     font-weight:700;
     letter-spacing:.03em;
@@ -248,53 +247,58 @@
 <div class="wrap">
 
   <header>
-    <h1>Конкурентний аналіз ринку джему в Данії (syltetøj)</h1>
-    <p>Робочий інструмент для позиціонування Fynbo Foods A/S відносно конкурентів у Føtex, Netto, Bilka, Rema 1000, Lidl, Spar та Meny.
-       Дані нижче — редаговані: онови ціни/ваги за фактом моніторингу полиць, і таблиця з графіками перерахуються автоматично.</p>
+    <h1>Konkurrentanalyse — det danske syltetøjsmarked</h1>
+    <p>Værktøj til at positionere Fynbo Foods A/S over for konkurrenterne i Føtex, Netto, Bilka, Rema 1000, Lidl, Spar og Meny.
+       Data nedenfor er redigerbare: opdatér priser/vægte efter hylderegistrering, og tabel og grafer genberegnes automatisk.</p>
     <div class="badge-row">
-      <span class="badge">16 позицій попередньо заповнено</span>
-      <span class="badge">Ціна за 100г — авторозрахунок</span>
-      <span class="badge">Сортування по кліку на колонці</span>
+      <span class="badge">20 produkter forudfyldt</span>
+      <span class="badge">Pris pr. 100 g beregnes automatisk</span>
+      <span class="badge">Sortér med ét klik på kolonnen</span>
+      <span class="badge">Fynbo har allerede squeeze (Hyggeli')</span>
     </div>
   </header>
 
   <div class="panel">
-    <h2>Методологія та джерела</h2>
-    <p class="sub">Дані зібрано з відкритих цінових агрегаторів (tilbudsaviseronline.dk, zoneoffer.dk, kimbino.dk), сайтів мереж (bilkatogo.dk, spar.dk, lidl.dk, easis.dk) та open food facts у серпні 2026.</p>
+    <h2>Metode og kilder</h2>
+    <p class="sub">Data er indsamlet fra åbne pristjenester (tilbudsaviseronline.dk, zoneoffer.dk, kimbino.dk), kædernes egne hjemmesider (bilkatogo.dk, spar.dk, lidl.dk, easis.dk, fynbofoods.dk) samt Open Food Facts i august 2026.</p>
     <div class="note">
-      <strong>Ключове спостереження з дослідження:</strong> Lidl і Spar не мають власного приватного бренду джему —
-      обидві мережі фактично перепродають <strong>Den Gamle Fabrik</strong> (Spar маркує його як «D.G.F.» на полиці).
-      Справжні приватні марки з власним джемом — це <strong>Salling / Salling ØKO</strong> (Netto, Føtex, Bilka)
-      та <strong>REMA 1000</strong> (власна лінійка, включно з органічною). Meny (Dagrofa) розвиває преміальну
-      приватну марку (напр. джем з обліпихи), але точна роздрібна ціна не підтверджена — позначено як оцінку.
-      Позиції, позначені <span class="est-flag" title="Точна регулярна ціна не підтверджена в відкритих джерелах — консервативна оцінка на основі суміжних даних">≈ оцінка</span>,
-      варто перевірити на полиці.
+      <strong>Vigtigste fund fra research:</strong>
+      <ul>
+        <li>Lidl og Spar har intet eget privatlabel-syltetøj — begge kæder videresælger reelt <strong>Den Gamle Fabrik</strong> (Spar mærker det "D.G.F." på hylden).</li>
+        <li>De egentlige privatlabel-mærker med eget syltetøj er <strong>Salling / Salling ØKO</strong> (Netto, Føtex, Bilka) og <strong>REMA 1000</strong> (egen linje, inkl. økologisk).</li>
+        <li>Meny (Dagrofa) udvikler et premium privatlabel (fx havtorn-marmelade), men den præcise normalpris er ikke bekræftet — markeret som estimat.</li>
+        <li><strong>Fynbo er den eneste med squeeze-emballage</strong> i hele det researchede marked (Hyggeli'-linjen samt Delight-squeezer) — men kun i budget/mid-segmentet. Ingen aktør, heller ikke Fynbo selv, sælger squeeze i premium-segmentet endnu. Det er markedets tydeligste hvide plet lige nu.</li>
+      </ul>
+      Positioner markeret <span class="est-flag" title="Den præcise normalpris er ikke bekræftet i åbne kilder — konservativt estimat baseret på beslægtede data">≈ estimat</span> bør verificeres på hylden.
     </div>
   </div>
 
   <div class="panel">
-    <h2>Таблиця конкурентів</h2>
-    <p class="sub">Клікни на заголовок колонки, щоб сортувати. Редагуй будь-яку клітинку — розрахунки оновляться миттєво.</p>
+    <h2>Konkurrenttabel</h2>
+    <p class="sub">Klik på en kolonneoverskrift for at sortere. Rediger en hvilken som helst celle — beregningerne opdateres øjeblikkeligt.</p>
     <div class="controls">
-      <button class="primary" id="addRowBtn">+ Додати позицію</button>
-      <button id="sortPrice100Btn">Сортувати за ціною/100г</button>
-      <button id="sortWeightBtn">Сортувати за вагою банки</button>
+      <button class="primary" id="addRowBtn">+ Tilføj produkt</button>
+      <button id="sortPriceBtn">Sortér efter pris pr. glas</button>
+      <button id="sortWeightBtn">Sortér efter vægt</button>
+      <button id="sortPrice100Btn">Sortér efter pris/100g</button>
+      <button id="sortSerieBtn">Sortér efter serie</button>
       <div class="spacer"></div>
-      <button class="ghost small" id="resetBtn">Скинути до початкових даних</button>
+      <button class="ghost small" id="resetBtn">Nulstil til udgangsdata</button>
     </div>
     <div class="table-scroll">
       <table>
         <thead>
           <tr>
-            <th data-key="brand">Бренд <span class="arrow">▲▼</span></th>
-            <th data-key="variant">Варіант <span class="arrow">▲▼</span></th>
-            <th data-key="network">Мережа <span class="arrow">▲▼</span></th>
-            <th data-key="price">Ціна/банку, kr <span class="arrow">▲▼</span></th>
-            <th data-key="weight">Вага, г <span class="arrow">▲▼</span></th>
-            <th data-key="price100">Ціна/100г <span class="arrow">▲▼</span></th>
-            <th data-key="segment">Сегмент <span class="arrow">▲▼</span></th>
-            <th data-key="format">Формат <span class="arrow">▲▼</span></th>
-            <th>Organic</th>
+            <th data-key="brand">Brand <span class="arrow">▲▼</span></th>
+            <th data-key="variant">Variant <span class="arrow">▲▼</span></th>
+            <th data-key="network">Kæde <span class="arrow">▲▼</span></th>
+            <th data-key="price">Pris/glas, kr <span class="arrow">▲▼</span></th>
+            <th data-key="weight">Vægt, g <span class="arrow">▲▼</span></th>
+            <th data-key="price100">Pris/100g <span class="arrow">▲▼</span></th>
+            <th data-key="segment">Segment <span class="arrow">▲▼</span></th>
+            <th data-key="serie">Serie <span class="arrow">▲▼</span></th>
+            <th data-key="format">Format <span class="arrow">▲▼</span></th>
+            <th>Øko</th>
             <th>Fairtrade</th>
             <th></th>
           </tr>
@@ -305,9 +309,9 @@
   </div>
 
   <div class="panel">
-    <h2>Візуальне позиціонування</h2>
-    <p class="sub">Ліворуч — ціна за 100г відносно сегмента (кожна точка = продукт, Fynbo виділено синьою обвідкою).
-       Праворуч — матриця сегмент × формат пакування: пунктирні комірки без крапок = незайняті ніші.</p>
+    <h2>Visuel positionering</h2>
+    <p class="sub">Til venstre: pris pr. 100 g i forhold til prissegment (hvert punkt = ét produkt, Fynbo er markeret med blå kant).
+       Til højre: matrix over segment × emballageformat — stiplede felter uden prikker er ubesatte nicher i markedet.</p>
     <div class="charts">
       <div>
         <svg id="scatterChart" viewBox="0 0 620 420"></svg>
@@ -320,7 +324,7 @@
     </div>
   </div>
 
-  <footer>Fynbo Foods A/S — внутрішній інструмент бізнес-аналізу. Дані редаговані вручну; не є офіційним джерелом цін мереж.</footer>
+  <footer>Fynbo Foods A/S — internt værktøj til konkurrentanalyse. Data er redigerbare i hånden og udgør ikke en officiel prisliste fra kæderne.</footer>
 </div>
 
 <script>
@@ -330,26 +334,49 @@
   const SEG_ORDER = {budget:0, mid:1, premium:2};
   const SEG_LABEL = {budget:"Budget", mid:"Mid", premium:"Premium"};
   const SEG_COLOR = {budget:"#4f8a6d", mid:"#c98a2c", premium:"#a13d5f"};
-  const FORMAT_LABEL = {jar:"Glasskrukke", tub:"Plastbøtte", squeeze:"Squeeze-flaske"};
+
+  const SERIE_ORDER = {private:0, classic:1, gourmet:2, oekologisk:3, delight:4, hyggeli:5};
+  const SERIE_LABEL = {
+    private:"Private label",
+    classic:"Classic",
+    gourmet:"Gourmet",
+    oekologisk:"Økologisk/Fairtrade",
+    delight:"Delight (uden sukker)",
+    hyggeli:"Hyggeli (squeeze)"
+  };
+  const SERIE_COLOR = {
+    private:"#75726a",
+    classic:"#8a6d4f",
+    gourmet:"#a13d5f",
+    oekologisk:"#4f8a6d",
+    delight:"#2f8f8f",
+    hyggeli:"#3d7fc9"
+  };
+
+  const FORMAT_LABEL = {jar:"Glaskrukke", tub:"Plastbøtte", squeeze:"Squeeze-flaske"};
   const FORMAT_ORDER = ["jar","tub","squeeze"];
 
   const INITIAL_DATA = [
-    {brand:"Den Gamle Fabrik", variant:"Jordbærmarmelade", network:"Føtex / Bilka / Netto (bredt distribueret)", price:32.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Den Gamle Fabrik", variant:"Solbærmarmelade (storpakning)", network:"Rema 1000", price:20.00, weight:600, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Den Gamle Fabrik", variant:"Hindbærmarmelade", network:"Lidl (videresalg, intet eget mærke fundet)", price:22.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:true},
-    {brand:"D.G.F. (Den Gamle Fabrik)", variant:"Hindbærmarmelade", network:"Spar (videresalg, intet eget mærke fundet)", price:24.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:true},
-    {brand:"Fynbo", variant:"Classic Jordbær", network:"Netto / Føtex", price:24.00, weight:400, segment:"mid", format:"jar", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Marmelade (standardglas)", network:"Føtex", price:26.00, weight:550, segment:"mid", format:"jar", organic:false, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Økologisk Solbær", network:"Netto", price:20.00, weight:270, segment:"mid", format:"jar", organic:true, fairtrade:false, own:true, est:false},
-    {brand:"Fynbo", variant:"Gourmet-serie", network:"Føtex", price:29.00, weight:300, segment:"premium", format:"jar", organic:false, fairtrade:false, own:true, est:true},
-    {brand:"Easis", variant:"Jordbærmarmelade (uden tilsat sukker)", network:"Føtex / Netto / helsekost-butikker", price:24.95, weight:285, segment:"mid", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Bonne Maman", variant:"Jordbærsyltetøj", network:"Import / specialbutik", price:39.62, weight:370, segment:"premium", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Bonne Maman", variant:"Hindbærsyltetøj", network:"Import / specialbutik", price:50.41, weight:370, segment:"premium", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"Salling (eget mærke)", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:13.00, weight:400, segment:"budget", format:"jar", organic:false, fairtrade:false, own:false, est:true},
-    {brand:"Salling ØKO", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:19.00, weight:400, segment:"budget", format:"jar", organic:true, fairtrade:false, own:false, est:true},
-    {brand:"REMA 1000 (eget mærke)", variant:"Jordbær-Rabarbermarmelade", network:"Rema 1000", price:15.00, weight:400, segment:"budget", format:"jar", organic:false, fairtrade:false, own:false, est:false},
-    {brand:"REMA 1000 Økologisk", variant:"Jordbærmarmelade", network:"Rema 1000", price:18.00, weight:300, segment:"budget", format:"jar", organic:true, fairtrade:false, own:false, est:false},
-    {brand:"Meny Premium (Dagrofa)", variant:"Havtorn-marmelade", network:"Meny", price:35.00, weight:300, segment:"premium", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"Den Gamle Fabrik", variant:"Jordbærmarmelade", network:"Føtex / Bilka / Netto (bredt distribueret)", price:32.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Den Gamle Fabrik", variant:"Solbærmarmelade (storpakning)", network:"Rema 1000", price:20.00, weight:600, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Den Gamle Fabrik", variant:"Hindbærmarmelade", network:"Lidl (videresalg, intet eget mærke fundet)", price:22.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"D.G.F. (Den Gamle Fabrik)", variant:"Hindbærmarmelade", network:"Spar (videresalg, intet eget mærke fundet)", price:24.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"Fynbo", variant:"Classic Jordbær", network:"Netto / Føtex", price:24.00, weight:400, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Marmelade (standardglas)", network:"Føtex", price:26.00, weight:550, segment:"mid", serie:"classic", format:"jar", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Økologisk Solbær", network:"Netto", price:20.00, weight:270, segment:"mid", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Gourmet-serie", network:"Føtex", price:29.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:true, est:true},
+    {brand:"Fynbo", variant:"Hyggeli' Cremet Jordbærmarmelade", network:"Bilka / Føtex / Netto", price:19.00, weight:400, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Hyggeli' Cremet Hindbærmarmelade", network:"Bilka / Føtex / Netto", price:19.00, weight:400, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Hyggeli' Kirsebærsauce", network:"Føtex", price:15.95, weight:500, segment:"mid", serie:"hyggeli", format:"squeeze", organic:false, fairtrade:false, own:true, est:false},
+    {brand:"Fynbo", variant:"Delight Jordbærmarmelade (uden sukker)", network:"Føtex / Coop 365", price:21.95, weight:250, segment:"mid", serie:"delight", format:"squeeze", organic:false, fairtrade:false, own:true, est:true},
+    {brand:"Easis", variant:"Jordbærmarmelade (uden tilsat sukker)", network:"Føtex / Netto / helsekost-butikker", price:24.95, weight:285, segment:"mid", serie:"delight", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Bonne Maman", variant:"Jordbærsyltetøj", network:"Import / specialbutik", price:39.62, weight:370, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Bonne Maman", variant:"Hindbærsyltetøj", network:"Import / specialbutik", price:50.41, weight:370, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"Salling (eget mærke)", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:13.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:true},
+    {brand:"Salling ØKO", variant:"Jordbærmarmelade", network:"Netto / Føtex / Bilka", price:19.00, weight:400, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:true},
+    {brand:"REMA 1000 (eget mærke)", variant:"Jordbær-Rabarbermarmelade", network:"Rema 1000", price:15.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:false},
+    {brand:"REMA 1000 Økologisk", variant:"Jordbærmarmelade", network:"Rema 1000", price:18.00, weight:300, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:false},
+    {brand:"Meny Premium (Dagrofa)", variant:"Havtorn-marmelade", network:"Meny", price:35.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:true},
   ];
 
   let data = [];
@@ -375,6 +402,7 @@
   function getSortValue(row, key){
     if(key === "price100") return price100(row);
     if(key === "segment") return SEG_ORDER[row.segment] ?? 0;
+    if(key === "serie") return SERIE_ORDER[row.serie] ?? 0;
     if(key === "price") return row.price;
     if(key === "weight") return row.weight;
     return (row[key] || "").toString().toLowerCase();
@@ -422,8 +450,6 @@
       value = !!value;
     }
     row[field] = value;
-    // re-render table only (avoid losing focus on every keystroke for text fields
-    // is acceptable here since number/select/checkbox trigger on change/blur)
     renderTable();
     renderCharts();
   }
@@ -438,10 +464,11 @@
       id: rowIdSeq++,
       brand:"Ny konkurrent",
       variant:"Variant",
-      network:"Netværk",
+      network:"Kæde",
       price:20.00,
       weight:400,
       segment:"mid",
+      serie:"classic",
       format:"jar",
       organic:false,
       fairtrade:false,
@@ -465,24 +492,34 @@
         <td><input type="text" value="${escapeHtml(row.network)}" title="${escapeHtml(row.network)}" data-field="network"></td>
         <td><input type="number" step="0.01" min="0" value="${row.price}" data-field="price"></td>
         <td><input type="number" step="1" min="1" value="${row.weight}" data-field="weight"></td>
-        <td class="price100">${fmt(price100(row))} kr ${row.est ? '<span class="est-flag" title="Точна регулярна ціна не підтверджена — оцінка">≈ оцінка</span>' : ''}</td>
+        <td class="price100">${fmt(price100(row))} kr ${row.est ? '<span class="est-flag" title="Den præcise normalpris er ikke bekræftet — estimat">≈ estimat</span>' : ''}</td>
         <td>
-          <select data-field="segment">
+          <select class="tinted" style="color:${SEG_COLOR[row.segment]}" data-field="segment">
             <option value="budget" ${row.segment==="budget"?"selected":""}>Budget</option>
             <option value="mid" ${row.segment==="mid"?"selected":""}>Mid</option>
             <option value="premium" ${row.segment==="premium"?"selected":""}>Premium</option>
           </select>
         </td>
         <td>
+          <select class="tinted" style="color:${SERIE_COLOR[row.serie]}" data-field="serie">
+            <option value="private" ${row.serie==="private"?"selected":""}>Private label</option>
+            <option value="classic" ${row.serie==="classic"?"selected":""}>Classic</option>
+            <option value="gourmet" ${row.serie==="gourmet"?"selected":""}>Gourmet</option>
+            <option value="oekologisk" ${row.serie==="oekologisk"?"selected":""}>Økologisk/Fairtrade</option>
+            <option value="delight" ${row.serie==="delight"?"selected":""}>Delight (uden sukker)</option>
+            <option value="hyggeli" ${row.serie==="hyggeli"?"selected":""}>Hyggeli (squeeze)</option>
+          </select>
+        </td>
+        <td>
           <select data-field="format">
-            <option value="jar" ${row.format==="jar"?"selected":""}>Glass</option>
+            <option value="jar" ${row.format==="jar"?"selected":""}>Glas</option>
             <option value="tub" ${row.format==="tub"?"selected":""}>Bøtte</option>
             <option value="squeeze" ${row.format==="squeeze"?"selected":""}>Squeeze</option>
           </select>
         </td>
         <td class="checkbox-cell"><input type="checkbox" data-field="organic" ${row.organic?"checked":""}></td>
         <td class="checkbox-cell"><input type="checkbox" data-field="fairtrade" ${row.fairtrade?"checked":""}></td>
-        <td><button class="del-btn" title="Видалити позицію" data-del="1">✕</button></td>
+        <td><button class="del-btn" title="Slet produkt" data-del="1">✕</button></td>
       `;
 
       tr.querySelectorAll("[data-field]").forEach(el => {
@@ -547,7 +584,7 @@
       svgParts.push(`<text class="axis-label" x="${x0}" y="${H-padB+18}" text-anchor="middle" font-weight="700" fill="${SEG_COLOR[seg]}">${SEG_LABEL[seg]}</text>`);
     });
 
-    // points (jittered within band by simple hash of brand+variant)
+    // points (jittered within band)
     const byBand = {budget:[], mid:[], premium:[]};
     data.forEach(row => byBand[row.segment].push(row));
 
@@ -571,10 +608,10 @@
     svg.innerHTML = svgParts.join("");
 
     document.getElementById("scatterLegend").innerHTML = `
-      <span><span class="sw" style="background:#3d7fc9"></span>Fynbo (наш бренд)</span>
-      <span><span class="sw" style="background:${SEG_COLOR.budget}"></span>Budget-конкурент</span>
-      <span><span class="sw" style="background:${SEG_COLOR.mid}"></span>Mid-конкурент</span>
-      <span><span class="sw" style="background:${SEG_COLOR.premium}"></span>Premium-конкурент</span>
+      <span><span class="sw" style="background:#3d7fc9"></span>Fynbo (vores brand)</span>
+      <span><span class="sw" style="background:${SEG_COLOR.budget}"></span>Budget-konkurrent</span>
+      <span><span class="sw" style="background:${SEG_COLOR.mid}"></span>Mid-konkurrent</span>
+      <span><span class="sw" style="background:${SEG_COLOR.premium}"></span>Premium-konkurrent</span>
     `;
   }
 
@@ -604,7 +641,7 @@
       <span><span class="sw" style="background:${SEG_COLOR.budget};border-radius:3px;"></span>Budget</span>
       <span><span class="sw" style="background:${SEG_COLOR.mid};border-radius:3px;"></span>Mid</span>
       <span><span class="sw" style="background:${SEG_COLOR.premium};border-radius:3px;"></span>Premium</span>
-      <span style="color:var(--gap);font-weight:700;">▨ Пунктирна комірка = немає жодного продукту → потенційна ринкова прогалина</span>
+      <span style="color:var(--gap);font-weight:700;">▨ Stiplet felt = intet produkt fundet → muligt hul i markedet</span>
     `;
   }
 
@@ -620,10 +657,12 @@
 
   // ---------- Init ----------
   document.getElementById("addRowBtn").addEventListener("click", addRow);
-  document.getElementById("sortPrice100Btn").addEventListener("click", () => setSort("price100"));
+  document.getElementById("sortPriceBtn").addEventListener("click", () => setSort("price"));
   document.getElementById("sortWeightBtn").addEventListener("click", () => setSort("weight"));
+  document.getElementById("sortPrice100Btn").addEventListener("click", () => setSort("price100"));
+  document.getElementById("sortSerieBtn").addEventListener("click", () => setSort("serie"));
   document.getElementById("resetBtn").addEventListener("click", () => {
-    if(confirm("Скинути всі зміни та повернутись до початкових даних?")){
+    if(confirm("Nulstil alle ændringer og gå tilbage til udgangsdataene?")){
       loadInitial();
       sortKey = "price100"; sortDir = 1;
       renderAll();
