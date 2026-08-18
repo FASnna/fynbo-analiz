@@ -296,10 +296,10 @@
     <p>Værktøj til at positionere Fynbo Foods A/S over for konkurrenterne i Føtex, Netto, Bilka, Rema 1000, Lidl, Spar og Meny.
        Data nedenfor er redigerbare: opdatér priser/vægte efter hylderegistrering, og tabel og grafer genberegnes automatisk.</p>
     <div class="badge-row">
-      <span class="badge">20 produkter forudfyldt</span>
+      <span class="badge">24 produkter forudfyldt</span>
       <span class="badge">Pris pr. 100 g beregnes automatisk</span>
       <span class="badge">Sortér med ét klik på kolonnen</span>
-      <span class="badge">Fynbo har allerede squeeze (Hyggeli')</span>
+      <span class="badge">3 aktører har squeeze i DK — alle i budget/mid</span>
       <span class="badge warn">Orkla har squeeze i NO/SE — endnu ikke i DK</span>
       <span class="badge warn" id="needsCheckBadge">—</span>
     </div>
@@ -314,7 +314,7 @@
         <li>Lidl og Spar har intet eget privatlabel-syltetøj — begge kæder videresælger reelt <strong>Den Gamle Fabrik</strong> (Spar mærker det "D.G.F." på hylden).</li>
         <li>De egentlige privatlabel-mærker med eget syltetøj er <strong>Salling / Salling ØKO</strong> (Netto, Føtex, Bilka) og <strong>REMA 1000</strong> (egen linje, inkl. økologisk).</li>
         <li>Meny (Dagrofa) udvikler et premium privatlabel (fx havtorn-marmelade), men den præcise normalpris er ikke bekræftet — markeret som estimat.</li>
-        <li><strong>Fynbo er den eneste med squeeze-emballage</strong> i hele det researchede marked (Hyggeli'-linjen samt Delight-squeezer) — men kun i budget/mid-segmentet. Ingen aktør, heller ikke Fynbo selv, sælger squeeze i premium-segmentet endnu. Det er markedets tydeligste hvide plet lige nu.</li>
+        <li><strong>Rettelse:</strong> Fynbo er <em>ikke</em> alene om squeeze-emballage i Danmark. Research fandt også <strong>Coop 365</strong> ("Coop Squeeze" jordbær/hindbær, 400g, ca. 20 kr — bekræftet via Fakta-grænsehandel) og <strong>Salling Group</strong> ("Salling Hindbær/Jordbær Squeeze", 415g, stregkode bekræftet via beepr.dk, pris ikke fuldt verificeret i danske butikker). Alle tre — Fynbo, Coop 365 og Salling — ligger dog udelukkende i budget/mid-segmentet. <strong>Ingen aktør sælger squeeze i premium-segmentet endnu</strong>, og Fynbo er den eneste, der har et navngivet, markedsført sub-brand (Hyggeli') bag sit squeeze-sortiment frem for en anonym privatlabel-linje. Det er markedets tydeligste hvide plet og differentieringsmulighed lige nu.</li>
       </ul>
       Positioner markeret <span class="est-flag" title="Den præcise normalpris er ikke bekræftet i åbne kilder — konservativt estimat baseret på beslægtede data">≈ estimat</span> bør verificeres på hylden.
       Kolonnen <strong>Kilde / Verificeret</strong> i tabellen viser, hvor hver pris stammer fra, og hvornår den sidst blev tjekket —
@@ -466,6 +466,10 @@
     {brand:"REMA 1000 (eget mærke)", variant:"Jordbær-Rabarbermarmelade", network:"Rema 1000", price:15.00, weight:400, segment:"budget", serie:"private", format:"jar", organic:false, fairtrade:false, own:false, est:false, source:"openfoodfacts.org", verifiedDate:"2026-08-18"},
     {brand:"REMA 1000 Økologisk", variant:"Jordbærmarmelade", network:"Rema 1000", price:18.00, weight:300, segment:"budget", serie:"oekologisk", format:"jar", organic:true, fairtrade:false, own:false, est:false, source:"openfoodfacts.org", verifiedDate:"2026-08-18"},
     {brand:"Meny Premium (Dagrofa)", variant:"Havtorn-marmelade", network:"Meny", price:35.00, weight:300, segment:"premium", serie:"gourmet", format:"jar", organic:false, fairtrade:false, own:false, est:true, source:"Estimat — produktlinje bekræftet (Dagrofa PM), pris ikke fundet", verifiedDate:""},
+    {brand:"Coop 365 (eget mærke)", variant:"Coop Squeeze Hindbærmarmelade", network:"Coop 365 / Fakta", price:19.99, weight:400, segment:"budget", serie:"private", format:"squeeze", organic:false, fairtrade:false, own:false, est:true, source:"fakta.eu (grænsehandel — pris kan afvige fra danske Coop 365-butikker)", verifiedDate:""},
+    {brand:"Coop 365 (eget mærke)", variant:"Coop Squeeze Jordbærmarmelade", network:"Coop 365 / Fakta", price:19.99, weight:400, segment:"budget", serie:"private", format:"squeeze", organic:false, fairtrade:false, own:false, est:true, source:"fakta.eu (grænsehandel — pris antaget lig hindbær-varianten, ikke selvstændigt bekræftet)", verifiedDate:""},
+    {brand:"Salling (eget mærke)", variant:"Salling Hindbær Squeeze", network:"Netto / Føtex / Bilka", price:19.95, weight:415, segment:"budget", serie:"private", format:"squeeze", organic:false, fairtrade:false, own:false, est:true, source:"beepr.dk (stregkode/produkt bekræftet), pris estimeret ud fra sammenlignelige squeeze-produkter", verifiedDate:""},
+    {brand:"Salling (eget mærke)", variant:"Salling Jordbær Marmelade Squeeze", network:"Netto / Føtex / Bilka", price:19.95, weight:415, segment:"budget", serie:"private", format:"squeeze", organic:false, fairtrade:false, own:false, est:true, source:"nordicexpatshop.com (vægt bekræftet), pris estimeret ud fra sammenlignelige squeeze-produkter", verifiedDate:""},
   ];
 
   let data = [];
